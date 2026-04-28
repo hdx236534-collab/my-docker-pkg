@@ -1,0 +1,15 @@
+name: Build-ARM-Image
+on: workflow_dispatch # 允许你手动点击运行
+jobs:
+  save-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save
+        run: |
+          docker pull --platform linux/arm64 python:3.11.15-slim
+          docker save -o python_arm.tar python:3.11.15-slim
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-image-package
+          path: python_arm.tar
